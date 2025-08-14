@@ -1,0 +1,86 @@
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+    body {
+      /* Configuração para posicionar o footer na parte inferior */
+      background-color: #0d0d0d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end; /* Empurra o footer para o final da página */
+      margin: 0;
+    }
+
+    .footer {
+      background-color: #000000;
+      border-top: 2px solid #ff0000; /* Borda vermelha como um erro de sistema */
+      box-shadow: 0 -3px 15px #ff000066; /* Brilho vermelho */
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'VT323', monospace; /* Fonte pixelada/digital */
+      overflow: hidden; /* Esconde efeitos que possam vazar */
+
+      /* Novas propriedades para fixar o footer na parte inferior da tela */
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+      z-index: 1000;
+    }
+
+    .footer p {
+      color: #ff0000;
+      font-size: 1.3em;
+      margin: 0;
+      text-shadow: 0 0 7px #ff0000;
+      /* Animação de flicker para o texto */
+      animation: text-flicker 4s linear infinite;
+    }
+
+    .footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 35px;
+    }
+
+    .footer a {
+      color: #ffff00; /* Amarelo do símbolo do Solver */
+      text-decoration: none;
+      font-size: 1.4em;
+      transition: all 0.1s ease-in-out;
+      position: relative;
+    }
+
+    /* Efeito de glitch ao passar o mouse */
+    .footer a:hover {
+      color: #ffffff;
+      text-shadow:
+        0 0 8px #ffff00,
+        -2px 2px 0px #ff0000, /* Glitch vermelho */
+        2px -2px 0px #00ffff; /* Glitch ciano */
+      animation: link-glitch 0.1s infinite reverse;
+    }
+
+    /* Animações para o efeito corrompido */
+    @keyframes text-flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 7px #ff0000, 0 0 10px #ff0000;
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes link-glitch {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      75% { transform: translate(2px, 2px); }
+      100% { transform: translate(-2px, -2px); }
+    }
